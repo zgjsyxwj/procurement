@@ -1,0 +1,26 @@
+# Local OS / IDE files
+.DS_Store
+.idea/
+.vscode/
+
+# Build outputs / dependencies
+**/target/
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Agent-local guidance files
+CLAUDE.md
+**/CLAUDE.md
+design-docs/02-SDD工作流/
+
+# Local architecture gate experiments
+backend/src/test/java/com/cdp/ecosaas/procurement/ArchitectureRulesTest.java
+
+# Local integration test experiments
+backend/src/test/java/com/cdp/ecosaas/procurement/IntegrationTest.java
+backend/src/test/java/com/cdp/ecosaas/procurement/TestContainersInitializer.java
+backend/src/test/java/com/cdp/ecosaas/procurement/TestResponse.java
+backend/src/test/java/com/cdp/ecosaas/procurement/auth/interfaces/rest/AuthControllerIntegrationTest.java
+backend/src/test/resources/config/application-integration.yml
+backend/src/test/resources/config/bootstrap.yml
