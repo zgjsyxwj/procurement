@@ -8,10 +8,12 @@
 **/node_modules/
 **/dist/
 **/.vite/
+graphify-out/
 
 # Agent-local guidance files
 CLAUDE.md
 **/CLAUDE.md
+.claude/
 design-docs/02-SDD工作流/
 
 # Local architecture gate experiments
