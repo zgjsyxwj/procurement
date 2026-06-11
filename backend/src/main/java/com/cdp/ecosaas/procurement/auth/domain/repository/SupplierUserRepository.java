@@ -13,6 +13,8 @@ public interface SupplierUserRepository {
 
     Optional<SupplierUser> findById(Long id);
 
+    Optional<SupplierUser> findBySupplierId(Long supplierId);
+
     Optional<SupplierUser> findByPhone(String phone);
 
     Optional<SupplierUser> findByEmail(String email);

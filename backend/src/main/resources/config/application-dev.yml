@@ -50,3 +50,21 @@ auth:
         from-name: "CDP 采购平台 (DEV)"
         # Disabled by default; flip to true once a local SMTP relay is configured.
         enabled: true
+
+# 供应商管理模块配置
+supplier:
+    storage:
+        # S3 兼容对象存储（MinIO / 阿里 OSS）；凭据走环境变量/Secret，禁明文落库〔R23〕
+        endpoint: ${SUPPLIER_STORAGE_ENDPOINT:}
+        region: ${SUPPLIER_STORAGE_REGION:cn-hangzhou}
+        bucket: ${SUPPLIER_STORAGE_BUCKET:supplier-dev}
+        access-key: ${SUPPLIER_STORAGE_ACCESS_KEY:}
+        secret-key: ${SUPPLIER_STORAGE_SECRET_KEY:}
+        path-style-access: true
+    portal:
+        # 邀请邮件中的供应商端登录地址（FR-007）
+        login-url: "http://localhost:5173/supplier/login"
+    mail:
+        # 复用全局 spring.mail.* SMTP 通道（Q36）；此处仅配发件人与开关
+        from: "devadmin@dev.ecosaas.com"
+        enabled: true

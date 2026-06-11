@@ -10,6 +10,8 @@ import java.util.Optional;
  */
 public interface SupplierUserJpaDao extends JpaRepository<SupplierUserEntity, Long> {
 
+    Optional<SupplierUserEntity> findBySupplierId(Long supplierId);
+
     Optional<SupplierUserEntity> findByPhone(String phone);
 
     Optional<SupplierUserEntity> findByEmail(String email);

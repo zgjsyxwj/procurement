@@ -5,6 +5,7 @@ import com.cdp.ecosaas.procurement.auth.application.command.LoginResult;
 import com.cdp.ecosaas.procurement.auth.application.command.LogoutCommand;
 import com.cdp.ecosaas.procurement.auth.application.command.SsoLoginCommand;
 import com.cdp.ecosaas.procurement.auth.application.service.AuditLogService;
+import com.cdp.ecosaas.procurement.auth.domain.event.SupplierLoginSucceededEvent;
 import com.cdp.ecosaas.procurement.auth.domain.model.InternalUser;
 import com.cdp.ecosaas.procurement.auth.domain.model.SupplierUser;
 import com.cdp.ecosaas.procurement.auth.domain.model.UserRole;
@@ -22,6 +23,7 @@ import com.cdp.ecosaas.procurement.auth.shared.exception.AccountLockedException;
 import com.cdp.ecosaas.procurement.auth.shared.exception.AuthErrorCode;
 import com.cdp.ecosaas.procurement.auth.shared.exception.AuthenticationException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,6 +45,7 @@ public class AuthCommandHandler {
     private final LockoutDomainService lockoutDomainService;
     private final AuditLogService auditLogService;
     private final PasswordEncoderPort passwordEncoder;
+    private final ApplicationEventPublisher eventPublisher;
 
     /**
      * 处理手机号密码登录。
@@ -289,6 +292,9 @@ public class AuthCommandHandler {
 
         // 5. 登录成功：保存用户（重置 failedAttempts）
         supplierUserRepository.save(user);
+
+        // 5b. 无条件发布登录成功事件（不依赖 isFirstLogin），供 supplier 模块 AFTER_COMMIT + CAS 推进首登状态〔R6/Q19〕
+        eventPublisher.publishEvent(new SupplierLoginSucceededEvent(user.getSupplierId(), user.getId()));
 
         // 6. 生成 Token
         String token = tokenPort.generateToken(

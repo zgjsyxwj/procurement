@@ -33,6 +33,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     private static final String ROLE_SYSTEM_ADMIN = "SYSTEM_ADMIN";
+    private static final String ROLE_BUYER = "BUYER";
+    private static final String ROLE_PROCUREMENT_MANAGER = "PROCUREMENT_MANAGER";
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final AuthCorsProperties corsProps;
@@ -63,6 +65,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/management/**").permitAll()
                         // System-admin-only paths - account management, audit logs, system configuration
                         .requestMatchers("/api/admin/**").hasRole(ROLE_SYSTEM_ADMIN)
+                        // Supplier management (internal side) - buyers and procurement managers only
+                        .requestMatchers("/api/suppliers/**").hasAnyRole(ROLE_BUYER, ROLE_PROCUREMENT_MANAGER)
                         // All other /api/** paths require authentication
                         .requestMatchers("/api/**").authenticated()
                         // Any other paths (non-API) are permitted

@@ -28,6 +28,11 @@ public class JpaSupplierUserRepository implements SupplierUserRepository {
     }
 
     @Override
+    public Optional<SupplierUser> findBySupplierId(Long supplierId) {
+        return jpaDao.findBySupplierId(supplierId).map(mapper::toDomain);
+    }
+
+    @Override
     public Optional<SupplierUser> findByPhone(String phone) {
         return jpaDao.findByPhone(phone).map(mapper::toDomain);
     }

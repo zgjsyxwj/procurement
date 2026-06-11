@@ -128,4 +128,15 @@ public class SupplierUser {
         this.passwordHash = newPasswordHash;
         this.isFirstLogin = markFirstLogin;
     }
+
+    /**
+     * 变更登录手机号凭据。
+     * <p>
+     * 全局唯一性校验由 application 层在调用前完成（冲突则拒绝），本方法只负责状态变更〔FR-044〕。
+     *
+     * @param newPhone 新手机号
+     */
+    public void changePhone(String newPhone) {
+        this.phone = newPhone;
+    }
 }

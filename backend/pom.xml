@@ -32,6 +32,8 @@
         <mockito-junit-jupiter.version>5.19.0</mockito-junit-jupiter.version>
         <archunit.version>1.3.0</archunit.version>
         <testcontainers.version>2.0.5</testcontainers.version>
+        <aws-sdk.version>2.46.7</aws-sdk.version>
+        <greenmail.version>2.1.8</greenmail.version>
     </properties>
 
 
@@ -163,6 +165,12 @@
             <artifactId>commons-collections4</artifactId>
             <version>${commons-collections4.version}</version>
         </dependency>
+        <!-- Object storage: AWS S3 SDK v2 (constitution 1.2 exception: JDK has no S3 protocol client) -->
+        <dependency>
+            <groupId>software.amazon.awssdk</groupId>
+            <artifactId>s3</artifactId>
+            <version>${aws-sdk.version}</version>
+        </dependency>
         <!-- Test framework: JUnit 5, Mockito etc. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -192,23 +200,23 @@
             <version>${archunit.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- SMTP integration testing: GreenMail in-memory mail server -->
+        <dependency>
+            <groupId>com.icegreen</groupId>
+            <artifactId>greenmail-junit5</artifactId>
+            <version>${greenmail.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Async assertions for AFTER_COMMIT event/mail flows (version managed by Spring Boot BOM) -->
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <scope>test</scope>
+        </dependency>
 
     </dependencies>
 
     <profiles>
-        <profile>
-            <id>localdebug</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-            </activation>
-            <dependencies>
-                <dependency>
-                    <groupId>com.cdp.ecosaas</groupId>
-                    <artifactId>debug-helper</artifactId>
-                    <version>0.0.1-jdk21-SNAPSHOT</version>
-                </dependency>
-            </dependencies>
-        </profile>
         <profile>
             <id>dev</id>
             <properties>
@@ -231,12 +239,13 @@
 
     <repositories>
         <repository>
-            <id>nexus-cdp</id>
-            <name>Nexus cdp</name>
-            <url>http://nexus-k8s.ecosaas.com/repository/public/</url>
+            <id>shibboleth</id>
+            <url>https://build.shibboleth.net/maven2</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
         </repository>
     </repositories>
-
     <build>
         <resources>
             <resource>

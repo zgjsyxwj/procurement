@@ -1,4 +1,4 @@
-package com.cdp.ecosaas.procurement.auth.infrastructure.persistence.entity;
+package com.cdp.ecosaas.procurement.supplier.infrastructure.persistence.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -6,16 +6,18 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 /**
- * 采购员-供应商管理关系 JPA 实体，映射 auth_buyer_supplier_relation 表。
+ * 采购员-供应商管理关系 JPA 实体，映射 supplier_buyer_relation 表〔Q21〕。
+ * <p>
+ * append-only 关系行：仅 created_at/created_by 审计列（与 V4 schema 一致）。
  */
 @Entity
-@Table(name = "auth_buyer_supplier_relation")
+@Table(name = "supplier_buyer_relation")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class BuyerSupplierRelationEntity {
+public class SupplierBuyerRelationEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,4 +37,9 @@ public class BuyerSupplierRelationEntity {
 
     @Column(name = "created_by", length = 64)
     private String createdBy;
+
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
 }
